@@ -1,0 +1,18 @@
+source_dir: source_images
+output_dir: blured_images
+blur_radius: 10
+formats:
+  - "*.jpg"
+  - "*.png"
+  - "*.jpeg"
+
+modes:
+  - label: Sequential
+    runner: sequential
+
+  - label: Threads
+    runner: threads
+
+  - label: Processes
+    runner: processes
+    
