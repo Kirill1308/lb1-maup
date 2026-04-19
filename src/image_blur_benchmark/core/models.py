@@ -23,7 +23,7 @@ class AppConfig:
 class Task:
     source: Path
     destination: Path
-    radius: int
+    blur_radius: int
 
 
 @dataclass(frozen=True)

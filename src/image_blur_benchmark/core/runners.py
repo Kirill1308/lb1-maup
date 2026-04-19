@@ -15,6 +15,7 @@ def register(name: str):
     def decorator(fn: Runner) -> Runner:
         _REGISTRY[name] = fn
         return fn
+
     return decorator
 
 

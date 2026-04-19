@@ -20,9 +20,10 @@ def print_system_info() -> None:
     table.add_row("Диск", disk_info())
 
     _console.print(table)
+    _console.print()
 
 
-def print_timings(timings: dict[str, float]) -> None:
+def print_mode_to_timing_comparison(timings: dict[str, float]) -> None:
     baseline = next(iter(timings.values()))
 
     table = Table(title="Порівняльна таблиця результатів")

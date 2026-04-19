@@ -3,7 +3,7 @@ import logging
 from rich.console import Console
 from rich.logging import RichHandler
 
-console = Console()
+console = Console(width=160)
 
 
 def setup() -> None:
@@ -13,7 +13,7 @@ def setup() -> None:
         handlers=[
             RichHandler(
                 console=console,
-                show_time=True,
+                show_time=False,
                 show_path=False,
                 markup=False,
             )

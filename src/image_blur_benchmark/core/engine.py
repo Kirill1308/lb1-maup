@@ -13,7 +13,7 @@ def _build_tasks(cfg: AppConfig, mode: ModeConfig) -> list[Task]:
     output_dir = cfg.output_dir / mode.runner
     sources = [src for fmt in cfg.formats for src in cfg.source_dir.glob(fmt)]
     return [
-        Task(source=src, destination=output_dir / src.name, radius=cfg.blur_radius)
+        Task(source=src, destination=output_dir / src.name, blur_radius=cfg.blur_radius)
         for src in sources
     ]
 
@@ -32,7 +32,7 @@ def run(cfg: AppConfig) -> dict[str, float]:
         elapsed = time.perf_counter() - start
 
         ok = sum(1 for r in results if r.ok)
-        logger.info("Завершено: %s — %d/%d успішно (%.2fs)", mode.label, ok, len(results), elapsed)
+        logger.info("Завершено: %s — %d/%d успішно (%.2fs)\n", mode.label, ok, len(results), elapsed)
 
         timings[mode.label] = elapsed
 
